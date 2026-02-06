@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 85%;
+    max-width: 350px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #ff3366;
+    font-size: 26px;
+}
+
+p {
+    font-size: 16px;
+    color: #555;
+}
+
+button {
+    font-size: 18px;
+    padding: 12px 25px;
+    margin: 15px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff3366;
+    color: white;
+}
+
+#no {
+    background: #222;
+    color: white;
+    position: absolute;
+}
+
+/* floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-800px); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+   <h1>Aditya, will you be my Valentine? 💘</h1>
+       <p>
+Dear Buggryaaaa,<br><br>
+
+I don’t know when it happened,<br>
+but somewhere between your smile and your silence,<br>
+my heart chose you — quietly, completely, forever.<br><br>
+
+You are the thought that stays when the world goes quiet,<br>
+the comfort I didn’t know I was searching for.<br><br>
+
+If love is a place, I want it to be wherever you are.<br>
+If love is a promise, I want to keep it with you.<br><br>
+<p>
+I don’t promise perfection, but I promise honesty, loyalty, and a heart that chooses you every single day.
+</p>
+
+So today, with all the courage my heart has,<br>
+I ask you one simple thing…<br><br>
+
+Will you let me love you, today and always? ❤️
+</p>
+
+    <button id="yes" onclick="yesClick()">Yes ❤️</button>
+    <button id="no" onmouseover="moveNo()">No 💔</button>
+</div>
+
+<script>
+function yesClick() {
+    document.body.innerHTML = `
+        <div style="text-align:center;color:white;">
+            <h1 style="font-size:40px;">Yayyy! 💖🥰</h1>
+
+<img src="Love.jpg"
+     style="width:220px;margin:15px 0;border-radius:15px;"
+     alt="Celebration Photo">
+
+           <p style="font-size:20px;">Best Decision Ever 💑</p>
+
+        </div>`;
+}
+
+function moveNo() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 100);
+    let noBtn = document.getElementById("no");
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// heart generator
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
